@@ -503,6 +503,10 @@
         "label": "Spouštět při startu",
         "description": "Automaticky spustit Handy po přihlášení do počítače."
       },
+      "touchscreenImprovements": {
+        "label": "Vylepšení pro dotykové obrazovky",
+        "description": "Klepnutím na ikonu v oznamovací oblasti spustíte diktování. Ukončíte ho dalším klepnutím na ikonu nebo kliknutím na tlačítko přehrávání na panelu nahrávání. Nastavení otevřete kliknutím pravým tlačítkem na ikonu."
+      },
       "showTrayIcon": {
         "label": "Zobrazit ikonu v systémové liště",
         "description": "Zobrazit ikonu Handy v oznamovací oblasti. Když je vypnutá, zavření okna ukončí Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Dokončit nahrávání",
     "transcribing": "Přepisuji...",
     "processing": "Zpracovávám...",
     "loadingModel": "Načítání modelu..."

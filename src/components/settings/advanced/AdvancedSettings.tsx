@@ -4,6 +4,7 @@ import { ShowOverlay } from "../ShowOverlay";
 import { ModelUnloadTimeoutSetting } from "../ModelUnloadTimeout";
 import { CustomWords } from "../CustomWords";
 import { SettingsGroup } from "../../ui/SettingsGroup";
+import { ToggleSwitch } from "../../ui/ToggleSwitch";
 import { StartHidden } from "../StartHidden";
 import { AutostartToggle } from "../AutostartToggle";
 import { ShowTrayIcon } from "../ShowTrayIcon";
@@ -17,6 +18,7 @@ import { HistoryLimit } from "../HistoryLimit";
 import { RecordingRetentionPeriodSelector } from "../RecordingRetentionPeriod";
 import { ExperimentalToggle } from "../ExperimentalToggle";
 import { useSettings } from "../../../hooks/useSettings";
+import { useOsType } from "../../../hooks/useOsType";
 import { KeyboardImplementationSelector } from "../debug/KeyboardImplementationSelector";
 import { VoiceActivityDetection } from "../VoiceActivityDetection";
 import { LongFormChunking } from "../LongFormChunking";
@@ -29,7 +31,8 @@ import { VadBackendSelector } from "../VadBackendSelector";
 
 export const AdvancedSettings: React.FC = () => {
   const { t } = useTranslation();
-  const { getSetting } = useSettings();
+  const { getSetting, updateSetting, isUpdating } = useSettings();
+  const osType = useOsType();
   const experimentalEnabled = getSetting("experimental_enabled") || false;
 
   return (
@@ -78,6 +81,21 @@ export const AdvancedSettings: React.FC = () => {
           <AirPodsMode descriptionMode="tooltip" grouped={true} />
           <VadBackendSelector descriptionMode="tooltip" grouped={true} />
           <LanguageDetection descriptionMode="tooltip" grouped={true} />
+          {osType === "windows" && (
+            <ToggleSwitch
+              checked={getSetting("touchscreen_improvements") ?? false}
+              onChange={(enabled) =>
+                updateSetting("touchscreen_improvements", enabled)
+              }
+              isUpdating={isUpdating("touchscreen_improvements")}
+              label={t("settings.advanced.touchscreenImprovements.label")}
+              description={t(
+                "settings.advanced.touchscreenImprovements.description",
+              )}
+              descriptionMode="tooltip"
+              grouped
+            />
+          )}
         </SettingsGroup>
       )}
     </div>

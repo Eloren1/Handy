@@ -503,6 +503,10 @@
         "label": "開機啟動",
         "description": "登入電腦時自動啟動 Handy"
       },
+      "touchscreenImprovements": {
+        "label": "觸控操作改進",
+        "description": "輕觸系統匣圖示即可開始語音輸入。再次輕觸圖示，或按一下錄音懸浮窗上的播放按鈕即可結束。在系統匣圖示上按滑鼠右鍵可開啟設定。"
+      },
       "showTrayIcon": {
         "label": "顯示系統匣圖示",
         "description": "在系統匣中顯示 Handy 圖示。關閉此選項後，關閉視窗會結束 Handy。",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "結束錄音",
     "transcribing": "正在轉錄...",
     "processing": "處理中...",
     "loadingModel": "正在載入模型..."

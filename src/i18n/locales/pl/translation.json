@@ -503,6 +503,10 @@
         "label": "Uruchamiaj przy starcie",
         "description": "Automatycznie uruchamiaj Handy po zalogowaniu."
       },
+      "touchscreenImprovements": {
+        "label": "Ulepszenia obsługi ekranu dotykowego",
+        "description": "Dotknij ikony w zasobniku systemowym, aby rozpocząć dyktowanie. Aby zakończyć, dotknij jej ponownie lub kliknij przycisk odtwarzania na panelu nagrywania. Kliknij ikonę prawym przyciskiem, aby przejść do ustawień."
+      },
       "showTrayIcon": {
         "label": "Pokaż ikonę w zasobniku",
         "description": "Pokaż ikonę Handy w zasobniku systemowym. Gdy jest wyłączona, zamknięcie okna zamyka Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Zakończ nagrywanie",
     "transcribing": "Transkrypcja...",
     "processing": "Przetwarzanie...",
     "loadingModel": "Wczytywanie modelu..."

@@ -503,6 +503,10 @@
         "label": "Khởi động cùng hệ thống",
         "description": "Tự động khởi động Handy khi bạn đăng nhập vào máy tính."
       },
+      "touchscreenImprovements": {
+        "label": "Cải tiến cho màn hình cảm ứng",
+        "description": "Chạm vào biểu tượng khay hệ thống để bắt đầu nhập bằng giọng nói. Chạm lại hoặc bấm nút Phát trên lớp phủ ghi âm để kết thúc. Bấm chuột phải vào biểu tượng khay để mở cài đặt."
+      },
       "showTrayIcon": {
         "label": "Hiển thị biểu tượng khay",
         "description": "Hiển thị biểu tượng Handy trong khay hệ thống. Khi tắt, đóng cửa sổ sẽ thoát Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Kết thúc ghi âm",
     "transcribing": "Đang chuyển đổi...",
     "processing": "Đang xử lý...",
     "loadingModel": "Đang tải mô hình..."

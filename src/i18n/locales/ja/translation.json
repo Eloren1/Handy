@@ -503,6 +503,10 @@
         "label": "起動時に実行",
         "description": "コンピューターにログインしたときに Handy を自動的に起動。"
       },
+      "touchscreenImprovements": {
+        "label": "タッチ操作の改善",
+        "description": "トレイアイコンをタップすると音声入力が始まります。終了するには、もう一度タップするか、録音オーバーレイの再生ボタンをクリックします。設定を開くにはトレイアイコンを右クリックします。"
+      },
       "showTrayIcon": {
         "label": "トレイアイコンを表示",
         "description": "システムトレイに Handy のアイコンを表示します。オフの場合、ウィンドウを閉じると Handy は終了します。",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "録音を終了",
     "transcribing": "文字起こし中…",
     "processing": "処理中…",
     "loadingModel": "モデルを読み込み中…"

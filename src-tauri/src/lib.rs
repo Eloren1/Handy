@@ -265,19 +265,29 @@ fn initialize_core_logic(app_handle: &AppHandle) {
             .show_menu_on_left_click(false)
             .on_tray_icon_event(|tray, event| {
                 use tauri::tray::{MouseButton, MouseButtonState, TrayIconEvent};
-                let opens_window = matches!(
+                let app = tray.app_handle();
+                let left_release = matches!(
                     event,
                     TrayIconEvent::Click {
                         button: MouseButton::Left,
                         button_state: MouseButtonState::Up,
                         ..
-                    } | TrayIconEvent::DoubleClick {
-                        button: MouseButton::Left,
-                        ..
                     }
                 );
-                if opens_window {
-                    show_main_window(tray.app_handle());
+                if settings::get_settings(app).touchscreen_improvements {
+                    if left_release {
+                        app.state::<TranscriptionCoordinator>().toggle_from_tray();
+                    }
+                } else if left_release
+                    || matches!(
+                        event,
+                        TrayIconEvent::DoubleClick {
+                            button: MouseButton::Left,
+                            ..
+                        }
+                    )
+                {
+                    show_main_window(app);
                 }
             });
     }
@@ -750,6 +760,7 @@ pub fn run(cli_args: CliArgs) {
             shortcut::change_keyboard_implementation_setting,
             shortcut::get_keyboard_implementation,
             shortcut::change_show_tray_icon_setting,
+            shortcut::change_touchscreen_improvements_setting,
             shortcut::change_transcribe_accelerator_setting,
             shortcut::change_transcribe_gpu_device,
             shortcut::get_available_accelerators,
@@ -761,6 +772,7 @@ pub fn run(cli_args: CliArgs) {
             show_main_window_command,
             is_no_tray_flag_set,
             commands::cancel_operation,
+            commands::finish_recording,
             commands::is_portable,
             commands::is_update_checks_locked,
             commands::get_app_dir_path,

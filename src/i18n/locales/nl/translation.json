@@ -503,6 +503,10 @@
         "label": "Starten bij opstarten",
         "description": "Handy automatisch starten zodra je inlogt op je computer."
       },
+      "touchscreenImprovements": {
+        "label": "Verbeteringen voor aanraakschermen",
+        "description": "Tik op het pictogram in het systeemvak om het dicteren te starten. Tik opnieuw of klik op de afspeelknop op de opnamebalk om te stoppen. Klik met de rechtermuisknop op het pictogram voor de instellingen."
+      },
       "showTrayIcon": {
         "label": "Pictogram in systeemvak tonen",
         "description": "Het Handy-pictogram in het systeemvak tonen. Als dit uit staat, wordt Handy afgesloten wanneer je het venster sluit.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Opname beëindigen",
     "transcribing": "Transcriberen...",
     "processing": "Verwerken...",
     "loadingModel": "Model laden..."

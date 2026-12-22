@@ -503,6 +503,10 @@
         "label": "Lancer au démarrage",
         "description": "Démarrer automatiquement Handy lorsque vous vous connectez à votre ordinateur."
       },
+      "touchscreenImprovements": {
+        "label": "Améliorations pour les écrans tactiles",
+        "description": "Touchez l’icône dans la zone de notification pour démarrer la dictée. Pour terminer, touchez-la à nouveau ou cliquez sur le bouton de lecture dans la fenêtre d’enregistrement. Faites un clic droit sur l’icône pour accéder aux paramètres."
+      },
       "showTrayIcon": {
         "label": "Afficher l'icône de la barre",
         "description": "Afficher l'icône de Handy dans la zone de notification. Si elle est désactivée, fermer la fenêtre quitte Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Terminer l’enregistrement",
     "transcribing": "Transcription...",
     "processing": "Traitement...",
     "loadingModel": "Chargement du modèle..."

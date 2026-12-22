@@ -503,6 +503,10 @@
         "label": "Inicia en entrar a la sessió",
         "description": "Inicia automàticament el Handy quan entreu a la sessió de l'ordinador."
       },
+      "touchscreenImprovements": {
+        "label": "Millores per a pantalles tàctils",
+        "description": "Toca la icona de la safata per començar a dictar. Per acabar, torna-la a tocar o fes clic al botó de reproducció de la finestra d’enregistrament. Fes clic amb el botó dret a la icona per accedir a la configuració."
+      },
       "showTrayIcon": {
         "label": "Mostra la icona a la safata",
         "description": "Mostra la icona de Handy a la safata del sistema. Quan està desactivada, tancar la finestra surt de Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Acaba l’enregistrament",
     "transcribing": "S'està transcrivint...",
     "processing": "S'està processant...",
     "loadingModel": "S'està carregant el model..."

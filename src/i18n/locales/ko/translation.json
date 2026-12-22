@@ -503,6 +503,10 @@
         "label": "시작 시 실행",
         "description": "컴퓨터 로그인 시 Handy를 자동으로 시작합니다."
       },
+      "touchscreenImprovements": {
+        "label": "터치스크린 개선",
+        "description": "트레이 아이콘을 탭해 받아쓰기를 시작하세요. 끝내려면 아이콘을 다시 탭하거나 녹음 오버레이의 재생 버튼을 클릭하세요. 설정을 열려면 트레이 아이콘을 마우스 오른쪽 버튼으로 클릭하세요."
+      },
       "showTrayIcon": {
         "label": "트레이 아이콘 표시",
         "description": "시스템 트레이에 Handy 아이콘을 표시합니다. 끄면 창을 닫을 때 Handy가 종료됩니다.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "녹음 끝내기",
     "transcribing": "텍스트로 변환 중...",
     "processing": "처리 중...",
     "loadingModel": "모델 로딩 중..."

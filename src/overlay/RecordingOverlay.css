@@ -453,6 +453,27 @@
   transform: scale(0.95);
 }
 
+.sbase-touch {
+  position: relative;
+}
+
+.sx.sfinish {
+  /* Keep the center on the dot and leave 5px around the capsule edges. */
+  position: absolute;
+  inset-inline-start: 5px;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  width: 27px;
+  height: 30px;
+  color: var(--s-accent);
+  touch-action: manipulation;
+}
+
+.sx.sfinish svg {
+  width: 12px;
+  height: 12px;
+}
+
 /* working state (transcribing / polishing) — spinner + label */
 .sspinner {
   width: 13px;

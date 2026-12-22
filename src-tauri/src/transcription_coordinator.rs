@@ -207,7 +207,13 @@ enum Effect {
 /// Commands processed sequentially by the coordinator thread.
 enum Command {
     Input(InputEvent),
-    Cancel { recording_was_active: bool },
+    #[cfg(target_os = "windows")]
+    ToggleFromTray,
+    #[cfg(target_os = "windows")]
+    FinishFromOverlay,
+    Cancel {
+        recording_was_active: bool,
+    },
     ProcessingFinished,
 }
 
@@ -565,6 +571,21 @@ impl CoordinatorState {
             hotkey_string,
         }
     }
+
+    #[cfg(any(target_os = "windows", test))]
+    fn on_recording_control(&mut self, start_if_idle: bool, source: &str) -> Option<Effect> {
+        match &self.stage {
+            Stage::Idle if start_if_idle => {
+                Some(self.begin_recording("transcribe".into(), source.into(), Instant::now(), true))
+            }
+            Stage::Recording(binding_id) => {
+                let binding_id = binding_id.clone();
+                self.pending_release = None;
+                Some(self.begin_processing(binding_id, source.into()))
+            }
+            Stage::Idle | Stage::Processing => None,
+        }
+    }
 }
 
 /// Serialises all transcription lifecycle events through a single thread
@@ -620,6 +641,18 @@ impl TranscriptionCoordinator {
                             // tap into a hold (#2089).
                             let now = input.received_at;
                             if let Some(effect) = state.on_input(input, now) {
+                                run_effect(&app, &mut state, effect);
+                            }
+                        }
+                        #[cfg(target_os = "windows")]
+                        Command::ToggleFromTray => {
+                            if let Some(effect) = state.on_recording_control(true, "tray") {
+                                run_effect(&app, &mut state, effect);
+                            }
+                        }
+                        #[cfg(target_os = "windows")]
+                        Command::FinishFromOverlay => {
+                            if let Some(effect) = state.on_recording_control(false, "overlay") {
                                 run_effect(&app, &mut state, effect);
                             }
                         }
@@ -685,6 +718,20 @@ impl TranscriptionCoordinator {
             Duration::ZERO,
             true,
         );
+    }
+
+    #[cfg(target_os = "windows")]
+    pub fn toggle_from_tray(&self) {
+        if self.tx.send(Command::ToggleFromTray).is_err() {
+            warn!("Transcription coordinator channel closed");
+        }
+    }
+
+    #[cfg(target_os = "windows")]
+    pub fn finish_from_overlay(&self) {
+        if self.tx.send(Command::FinishFromOverlay).is_err() {
+            warn!("Transcription coordinator channel closed");
+        }
     }
 
     fn send(
@@ -782,6 +829,50 @@ fn stop(app: &AppHandle, binding_id: &str, hotkey_string: &str) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tray_starts_dictation_and_overlay_finishes_without_restarting() {
+        let mut state = CoordinatorState::new();
+        assert!(state.on_recording_control(false, "overlay").is_none());
+        assert_eq!(
+            state.on_recording_control(true, "tray"),
+            Some(Effect::Start {
+                binding_id: "transcribe".into(),
+                hotkey_string: "tray".into(),
+            })
+        );
+        assert!(state.is_recording_locked());
+        assert_eq!(
+            state.on_recording_control(false, "overlay"),
+            Some(Effect::Stop {
+                binding_id: "transcribe".into(),
+                hotkey_string: "overlay".into(),
+            })
+        );
+        assert!(state.on_recording_control(false, "overlay").is_none());
+        assert!(state.on_processing_finished().is_none());
+        assert!(state.on_recording_control(false, "overlay").is_none());
+    }
+
+    #[test]
+    fn tray_finishes_the_active_recording_binding() {
+        let mut state = CoordinatorState::new();
+        state.begin_recording(
+            "transcribe_with_post_process".into(),
+            "shortcut".into(),
+            Instant::now(),
+            false,
+        );
+        assert_eq!(
+            state.on_recording_control(true, "tray"),
+            Some(Effect::Stop {
+                binding_id: "transcribe_with_post_process".into(),
+                hotkey_string: "tray".into(),
+            })
+        );
+        assert!(state.on_recording_control(true, "tray").is_none());
+        assert!(state.on_processing_finished().is_none());
+    }
 
     #[test]
     fn push_to_talk_release_while_recording_defers_release() {

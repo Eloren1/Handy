@@ -503,6 +503,10 @@
         "label": "Iniciar al arranque",
         "description": "Iniciar Handy automáticamente cuando inicies sesión en tu computadora."
       },
+      "touchscreenImprovements": {
+        "label": "Mejoras para pantallas táctiles",
+        "description": "Toca el icono de la bandeja para empezar a dictar. Para terminar, tócalo otra vez o pulsa el botón de reproducción en la superposición de grabación. Haz clic derecho en el icono para acceder a los ajustes."
+      },
       "showTrayIcon": {
         "label": "Mostrar icono de bandeja",
         "description": "Mostrar el icono de Handy en la bandeja del sistema. Si está desactivado, cerrar la ventana sale de Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Finalizar grabación",
     "transcribing": "Transcribiendo...",
     "processing": "Procesando...",
     "loadingModel": "Cargando modelo..."

@@ -503,6 +503,10 @@
         "label": "Iniciar na Inicialização",
         "description": "Iniciar automaticamente o Handy quando você fizer login no seu computador."
       },
+      "touchscreenImprovements": {
+        "label": "Melhorias para telas sensíveis ao toque",
+        "description": "Toque no ícone da bandeja para começar a ditar. Para terminar, toque nele novamente ou clique no botão de reprodução no indicador de gravação. Clique com o botão direito no ícone para acessar as configurações."
+      },
       "showTrayIcon": {
         "label": "Mostrar ícone na bandeja",
         "description": "Mostrar o ícone do Handy na bandeja do sistema. Quando desativado, fechar a janela encerra o Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Finalizar gravação",
     "transcribing": "Transcrevendo...",
     "processing": "Processando...",
     "loadingModel": "Carregando modelo..."

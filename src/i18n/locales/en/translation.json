@@ -503,6 +503,10 @@
         "label": "Launch on Startup",
         "description": "Automatically start Handy when you log in to your computer."
       },
+      "touchscreenImprovements": {
+        "label": "Touchscreen Improvements",
+        "description": "Tap the tray icon to start dictation. Tap again or click Play on the recording pill to finish. Right-click the tray icon for settings."
+      },
       "showTrayIcon": {
         "label": "Show Tray Icon",
         "description": "Display the Handy icon in the system tray. When it's off, closing the window quits Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Finish recording",
     "transcribing": "Transcribing...",
     "processing": "Processing...",
     "loadingModel": "Loading model..."

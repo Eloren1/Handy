@@ -503,6 +503,10 @@
         "label": "Starta vid uppstart",
         "description": "Starta Handy automatiskt när du loggar in på din dator."
       },
+      "touchscreenImprovements": {
+        "label": "Förbättringar för pekskärmar",
+        "description": "Tryck på ikonen i systemfältet för att börja diktera. Tryck igen eller klicka på uppspelningsknappen på inspelningsindikatorn för att avsluta. Högerklicka på ikonen för att komma åt inställningarna."
+      },
       "showTrayIcon": {
         "label": "Visa ikon i systemfältet",
         "description": "Visa Handy-ikonen i systemfältet. När den är av avslutas Handy när fönstret stängs.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Avsluta inspelning",
     "transcribing": "Transkriberar...",
     "processing": "Bearbetar...",
     "loadingModel": "Laddar modell..."

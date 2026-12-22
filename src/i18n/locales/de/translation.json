@@ -503,6 +503,10 @@
         "label": "Beim Start ausführen",
         "description": "Handy automatisch beim Anmelden starten."
       },
+      "touchscreenImprovements": {
+        "label": "Verbesserungen für Touchscreens",
+        "description": "Tippe auf das Taskleistensymbol, um das Diktat zu starten. Zum Beenden tippe erneut darauf oder klicke auf die Wiedergabetaste im Aufnahme-Overlay. Ein Rechtsklick auf das Symbol führt zu den Einstellungen."
+      },
       "showTrayIcon": {
         "label": "Taskleistensymbol anzeigen",
         "description": "Handy-Symbol im Systembereich anzeigen. Wenn es aus ist, wird Handy beim Schließen des Fensters beendet.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Aufnahme beenden",
     "transcribing": "Transkribiere...",
     "processing": "Verarbeite...",
     "loadingModel": "Modell wird geladen..."

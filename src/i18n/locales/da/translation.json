@@ -503,6 +503,10 @@
         "label": "Start ved opstart",
         "description": "Start Handy automatisk, når du logger ind på din computer."
       },
+      "touchscreenImprovements": {
+        "label": "Forbedringer til berøringsskærme",
+        "description": "Tryk på ikonet i systembakken for at starte diktering. Tryk igen, eller klik på afspilningsknappen på optagelsesoverlayet for at afslutte. Højreklik på ikonet for at få adgang til indstillingerne."
+      },
       "showTrayIcon": {
         "label": "Vis proceslinjeikon",
         "description": "Vis Handy-ikonet i systembakken. Når det er slået fra, afslutter Handy, når vinduet lukkes.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Afslut optagelse",
     "transcribing": "Transskriberer...",
     "processing": "Behandler...",
     "loadingModel": "Indlæser model..."

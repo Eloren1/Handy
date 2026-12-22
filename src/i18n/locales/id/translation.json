@@ -503,6 +503,10 @@
         "label": "Jalankan saat Komputer Dinyalakan",
         "description": "Mulai Handy secara otomatis saat Anda masuk ke komputer."
       },
+      "touchscreenImprovements": {
+        "label": "Penyempurnaan Layar Sentuh",
+        "description": "Ketuk ikon baki sistem untuk mulai mendikte. Untuk selesai, ketuk lagi atau klik tombol Putar di overlay perekaman. Klik kanan ikon baki sistem untuk membuka pengaturan."
+      },
       "showTrayIcon": {
         "label": "Tampilkan Ikon Baki Sistem",
         "description": "Tampilkan ikon Handy di baki sistem. Jika nonaktif, menutup jendela akan menutup Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Selesaikan rekaman",
     "transcribing": "Mentranskripsikan...",
     "processing": "Memproses...",
     "loadingModel": "Memuat model..."

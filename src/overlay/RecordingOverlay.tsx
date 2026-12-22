@@ -1,4 +1,5 @@
 import { listen } from "@tauri-apps/api/event";
+import { Play } from "lucide-react";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./RecordingOverlay.css";
@@ -11,6 +12,7 @@ import type {
   StreamWorkKind,
 } from "@/bindings";
 import { NoticeBadgeIcon } from "@/components/icons/NoticeBadgeIcon";
+import { useOsType } from "@/hooks/useOsType";
 import i18n, { syncLanguageFromSettings } from "@/i18n";
 import { noticeDisplay } from "@/lib/notices";
 import type { ModelStateEvent } from "@/lib/types/events";
@@ -45,6 +47,8 @@ const NOTICE_PILL_CHROME = 49;
 
 const RecordingOverlay: React.FC = () => {
   const { t } = useTranslation();
+  const osType = useOsType();
+  const [touchscreenImprovements, setTouchscreenImprovements] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [state, setState] = useState<OverlayState>("recording");
   // `Stream::play()` returning does not mean hardware callbacks are flowing.
@@ -119,6 +123,9 @@ const RecordingOverlay: React.FC = () => {
         try {
           const settings = await commands.getAppSettings();
           if (settings.status === "ok") {
+            setTouchscreenImprovements(
+              settings.data.touchscreen_improvements ?? false,
+            );
             setPosition(
               settings.data.overlay_position === "top" ? "top" : "bottom",
             );
@@ -310,12 +317,23 @@ const RecordingOverlay: React.FC = () => {
     </button>
   );
 
-  // dot (left) | waveform (center) | timer + cancel (right) — same structure for
-  // pill & panel, so the Live morph is a pure width change.
+  const showFinishButton = osType === "windows" && touchscreenImprovements;
   const listeningRow = (showTimer: boolean, showCancel: boolean) => (
-    <div className="sbase">
+    <div className={`sbase${showFinishButton ? " sbase-touch" : ""}`}>
       <div className="sbase-l">
-        <span className={`sdot ${captureReady ? "ready" : "arming"}`} />
+        {showFinishButton ? (
+          <button
+            type="button"
+            className="sx sfinish"
+            aria-label={t("overlay.finishRecording")}
+            title={t("overlay.finishRecording")}
+            onClick={() => commands.finishRecording()}
+          >
+            <Play fill="currentColor" aria-hidden="true" />
+          </button>
+        ) : (
+          <span className={`sdot ${captureReady ? "ready" : "arming"}`} />
+        )}
       </div>
       {waveform}
       <div className="sbase-r">

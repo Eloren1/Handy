@@ -503,6 +503,10 @@
         "label": "Automatikus indítás",
         "description": "A Handy automatikus indítása, amikor bejelentkezel a számítógépedre."
       },
+      "touchscreenImprovements": {
+        "label": "Érintőképernyős fejlesztések",
+        "description": "A diktálás indításához koppints a tálcaikonra. A befejezéshez koppints rá újra, vagy kattints a felvételi sáv lejátszásgombjára. A beállításokhoz kattints jobb gombbal a tálcaikonra."
+      },
       "showTrayIcon": {
         "label": "Tálcaikon megjelenítése",
         "description": "A Handy ikon megjelenítése a tálcán. Ha ki van kapcsolva, az ablak bezárásakor a Handy kilép.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Felvétel befejezése",
     "transcribing": "Átírás...",
     "processing": "Feldolgozás...",
     "loadingModel": "Modell betöltése..."

@@ -503,6 +503,10 @@
         "label": "Avvia all'Accensione",
         "description": "Avvia Handy automaticamente quando accedi al computer."
       },
+      "touchscreenImprovements": {
+        "label": "Miglioramenti per schermi tattili",
+        "description": "Tocca l’icona nell’area di notifica per iniziare a dettare. Per terminare, toccala di nuovo o fai clic sul pulsante di riproduzione nella barra di registrazione. Fai clic con il tasto destro sull’icona per accedere alle impostazioni."
+      },
       "showTrayIcon": {
         "label": "Mostra icona nella barra di sistema",
         "description": "Mostra l'icona di Handy nell'area di notifica. Se disattivata, chiudere la finestra chiude Handy.",
@@ -982,6 +986,7 @@
     }
   },
   "overlay": {
+    "finishRecording": "Termina registrazione",
     "transcribing": "Trascrizione...",
     "processing": "Elaborazione...",
     "loadingModel": "Caricamento del modello..."
